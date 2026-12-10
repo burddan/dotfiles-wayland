@@ -1,0 +1,16 @@
+{
+  "logo": {
+    "type": "small",
+  },
+  "modules": [
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "cpu",
+    "memory",
+    "battery",
+    "break",
+  ]
+}

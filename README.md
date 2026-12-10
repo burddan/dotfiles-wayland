@@ -4,6 +4,8 @@
 |---|---|
 | `tmux/tmux.conf` | `~/.tmux.conf` |
 | `alacritty/alacritty.toml` | `~/.config/alacritty/alacritty.toml` |
+| `fastfetch/config.jsonc` | `~/.config/fastfetch/config.jsonc` |
+| `nnn/plugins/` | `~/.config/nnn/plugins` |
 | `nvim/` (submódulo → [burddan/nvim](https://github.com/burddan/nvim)) | `~/.config/nvim` |
 
 ## Instalação
@@ -14,6 +16,9 @@ ln -sf ~/dotfiles-wayland/tmux/tmux.conf ~/.tmux.conf
 mkdir -p ~/.config/alacritty
 ln -sf ~/dotfiles-wayland/alacritty/alacritty.toml ~/.config/alacritty/alacritty.toml
 ln -sfn ~/dotfiles-wayland/nvim ~/.config/nvim
+mkdir -p ~/.config/fastfetch ~/.config/nnn
+ln -sf ~/dotfiles-wayland/fastfetch/config.jsonc ~/.config/fastfetch/config.jsonc
+ln -sfn ~/dotfiles-wayland/nnn/plugins ~/.config/nnn/plugins
 
 # plugins do tmux (tpm), depois dentro do tmux: prefix + I
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
@@ -43,3 +48,8 @@ Outros: `Alt+o` terminal flutuante, `Alt+-` / `Alt+\` splits, `Ctrl+Alt+hjkl` re
 ```sh
 git submodule update --remote nvim && git commit -am "nvim: atualiza" && git push
 ```
+
+## nnn
+
+`nnn/plugins/` contém links para os plugins do pacote (`/usr/share/nnn/plugins`),
+então o nnn precisa estar instalado. Atalho usado no shell: `export NNN_PLUG='i:imgview'`.
