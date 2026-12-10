@@ -4,14 +4,16 @@
 |---|---|
 | `tmux/tmux.conf` | `~/.tmux.conf` |
 | `alacritty/alacritty.toml` | `~/.config/alacritty/alacritty.toml` |
+| `nvim/` (submódulo → [burddan/nvim](https://github.com/burddan/nvim)) | `~/.config/nvim` |
 
 ## Instalação
 
 ```sh
-git clone https://github.com/burddan/dotfiles-wayland ~/dotfiles-wayland
+git clone --recurse-submodules https://github.com/burddan/dotfiles-wayland ~/dotfiles-wayland
 ln -sf ~/dotfiles-wayland/tmux/tmux.conf ~/.tmux.conf
 mkdir -p ~/.config/alacritty
 ln -sf ~/dotfiles-wayland/alacritty/alacritty.toml ~/.config/alacritty/alacritty.toml
+ln -sfn ~/dotfiles-wayland/nvim ~/.config/nvim
 
 # plugins do tmux (tpm), depois dentro do tmux: prefix + I
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
@@ -35,3 +37,9 @@ Atalhos que conflitavam com a edição de linha do shell foram movidos para `+Sh
 
 Outros: `Alt+o` terminal flutuante, `Alt+-` / `Alt+\` splits, `Ctrl+Alt+hjkl` redimensionar,
 `Alt+w` / `Alt+s` janelas / sessões, `Alt+r` recarregar config.
+
+## Atualizar o nvim para o último commit do burddan/nvim
+
+```sh
+git submodule update --remote nvim && git commit -am "nvim: atualiza" && git push
+```
