@@ -1,0 +1,37 @@
+# dotfiles-wayland
+
+| Pasta | Destino |
+|---|---|
+| `tmux/tmux.conf` | `~/.tmux.conf` |
+| `alacritty/alacritty.toml` | `~/.config/alacritty/alacritty.toml` |
+
+## Instalação
+
+```sh
+git clone https://github.com/burddan/dotfiles-wayland ~/dotfiles-wayland
+ln -sf ~/dotfiles-wayland/tmux/tmux.conf ~/.tmux.conf
+mkdir -p ~/.config/alacritty
+ln -sf ~/dotfiles-wayland/alacritty/alacritty.toml ~/.config/alacritty/alacritty.toml
+
+# plugins do tmux (tpm), depois dentro do tmux: prefix + I
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+```
+
+## tmux
+
+Plugins: tpm, tmux-sensible, [tmux-tilish](https://github.com/jabirali/tmux-tilish) (atalhos estilo i3 com Alt).
+
+Atalhos que conflitavam com a edição de linha do shell foram movidos para `+Shift`:
+
+| Atalho | Ação |
+|---|---|
+| `Alt+Shift+F` | Zoom do painel |
+| `Alt+Shift+B` | Mostra/esconde a barra de status |
+| `Alt+Shift+L` | Painel da direita |
+| `Ctrl+Shift+H` / `Ctrl+Shift+K` | Painel da esquerda / de cima (ciente do vim) |
+
+`Ctrl+Shift+H/K` dependem do `alacritty.toml`, que envia essas teclas como CSI-u
+(`ESC[104;6u`, `ESC[107;6u`), e de `extended-keys on` no tmux.
+
+Outros: `Alt+o` terminal flutuante, `Alt+-` / `Alt+\` splits, `Ctrl+Alt+hjkl` redimensionar,
+`Alt+w` / `Alt+s` janelas / sessões, `Alt+r` recarregar config.
