@@ -25,9 +25,11 @@ ln -sfn ~/dotfiles-wayland/nnn/plugins ~/.config/nnn/plugins
 
 ## tmux
 
-Plugins em `tmux/.tmux/plugins/`: tpm, tmux-sensible, [tmux-tilish](https://github.com/jabirali/tmux-tilish) (atalhos estilo i3 com Alt)
-e tmux-yank são submódulos (atualizar com `prefix + U` ou `git submodule update --remote`).
-`tmux-tilit` é uma cópia com modificações locais (não está ativo no `.tmux.conf`).
+Plugins em `tmux/.tmux/plugins/`, versionados como arquivos normais (sem submódulos):
+tpm, tmux-sensible, [tmux-tilish](https://github.com/jabirali/tmux-tilish) (atalhos estilo i3 com Alt),
+tmux-yank e tmux-tilit (com modificações locais; não está ativo no `.tmux.conf`).
+Como não são clones git, o `prefix + U` do tpm não atualiza os plugins: para atualizar,
+substitua a pasta pelo conteúdo novo do repositório original.
 
 Atalhos que conflitavam com a edição de linha do shell foram movidos para `+Shift`:
 
