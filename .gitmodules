@@ -2,3 +2,19 @@
 	path = nvim
 	url = https://github.com/burddan/nvim
 	branch = master
+[submodule "tmux/.tmux/plugins/tpm"]
+	path = tmux/.tmux/plugins/tpm
+	url = https://github.com/tmux-plugins/tpm
+	branch = master
+[submodule "tmux/.tmux/plugins/tmux-sensible"]
+	path = tmux/.tmux/plugins/tmux-sensible
+	url = https://github.com/tmux-plugins/tmux-sensible
+	branch = master
+[submodule "tmux/.tmux/plugins/tmux-tilish"]
+	path = tmux/.tmux/plugins/tmux-tilish
+	url = https://github.com/jabirali/tmux-tilish
+	branch = master
+[submodule "tmux/.tmux/plugins/tmux-yank"]
+	path = tmux/.tmux/plugins/tmux-yank
+	url = https://github.com/tmux-plugins/tmux-yank
+	branch = master

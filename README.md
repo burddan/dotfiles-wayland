@@ -2,7 +2,8 @@
 
 | Pasta | Destino |
 |---|---|
-| `tmux/tmux.conf` | `~/.tmux.conf` |
+| `tmux/.tmux.conf` | `~/.tmux.conf` |
+| `tmux/.tmux/` (plugins) | `~/.tmux` |
 | `alacritty/alacritty.toml` | `~/.config/alacritty/alacritty.toml` |
 | `fastfetch/config.jsonc` | `~/.config/fastfetch/config.jsonc` |
 | `nnn/plugins/` | `~/.config/nnn/plugins` |
@@ -12,21 +13,21 @@
 
 ```sh
 git clone --recurse-submodules https://github.com/burddan/dotfiles-wayland ~/dotfiles-wayland
-ln -sf ~/dotfiles-wayland/tmux/tmux.conf ~/.tmux.conf
+ln -sf ~/dotfiles-wayland/tmux/.tmux.conf ~/.tmux.conf
+ln -sfn ~/dotfiles-wayland/tmux/.tmux ~/.tmux
 mkdir -p ~/.config/alacritty
 ln -sf ~/dotfiles-wayland/alacritty/alacritty.toml ~/.config/alacritty/alacritty.toml
 ln -sfn ~/dotfiles-wayland/nvim ~/.config/nvim
 mkdir -p ~/.config/fastfetch ~/.config/nnn
 ln -sf ~/dotfiles-wayland/fastfetch/config.jsonc ~/.config/fastfetch/config.jsonc
 ln -sfn ~/dotfiles-wayland/nnn/plugins ~/.config/nnn/plugins
-
-# plugins do tmux (tpm), depois dentro do tmux: prefix + I
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 ```
 
 ## tmux
 
-Plugins: tpm, tmux-sensible, [tmux-tilish](https://github.com/jabirali/tmux-tilish) (atalhos estilo i3 com Alt).
+Plugins em `tmux/.tmux/plugins/`: tpm, tmux-sensible, [tmux-tilish](https://github.com/jabirali/tmux-tilish) (atalhos estilo i3 com Alt)
+e tmux-yank são submódulos (atualizar com `prefix + U` ou `git submodule update --remote`).
+`tmux-tilit` é uma cópia com modificações locais (não está ativo no `.tmux.conf`).
 
 Atalhos que conflitavam com a edição de linha do shell foram movidos para `+Shift`:
 
